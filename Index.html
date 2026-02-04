@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Arpita 💌</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 420px;
+      padding: 2.5rem;
+      text-align: center;
+      color: white;
+      backdrop-filter: blur(18px);
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      min-height: 4rem;
+    }
+
+    .buttons {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      position: relative;
+    }
+
+    button {
+      border: none;
+      padding: 0.9rem 1.6rem;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background: #00ffb3;
+      color: #003333;
+      font-weight: bold;
+      box-shadow: 0 0 15px rgba(0, 255, 179, 0.6);
+    }
+
+    #noBtn {
+      background: rgba(255, 255, 255, 0.25);
+      color: white;
+      position: relative;
+    }
+
+    .celebrate {
+      font-size: 1.6rem;
+      animation: pop 0.6s ease forwards;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card" id="card">
+    <h1 id="message"></h1>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 🙃</button>
+    </div>
+  </div>
+
+  <script>
+    /* ---------- Typewriter Effect ---------- */
+    const text = "Arpita, will you be my Valentine? 💌";
+    const messageEl = document.getElementById("message");
+    let index = 0;
+
+    function typeWriter() {
+      if (index < text.length) {
+        messageEl.innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeWriter, 60);
+      }
+    }
+    typeWriter();
+
+    /* ---------- Growing Yes Button ---------- */
+    const yesBtn = document.getElementById("yesBtn");
+    let scale = 1;
+
+    yesBtn.addEventListener("click", () => {
+      document.querySelector(".card").innerHTML =
+        "<div class='celebrate'>YAY ARPITA!! 💕🥰<br>I knew you'd say yes!</div>";
+    });
+
+    /* ---------- Playful No Button ---------- */
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseenter", () => {
+      const x = Math.random() * 220 - 110;
+      const y = Math.random() * 220 - 110;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+      scale += 0.12;
+      yesBtn.style.transform = `scale(${scale})`;
+    });
+
+    /* ---------- 3D Tilt Effect ---------- */
+    const card = document.getElementById("card");
+
+    document.addEventListener("mousemove", (e) => {
+      const x = (window.innerWidth / 2 - e.clientX) / 20;
+      const y = (window.innerHeight / 2 - e.clientY) / 20;
+      card.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+    });
+
+    document.addEventListener("mouseleave", () => {
+      card.style.transform = "rotateX(0) rotateY(0)";
+    });
+  </script>
+</body>
+</html>
